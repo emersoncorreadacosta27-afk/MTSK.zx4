@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLIX Mobile Panel</title>
+    <style>
+        :root {
+            --primary: #8a2be2;
+            --bg: #0a0a0a;
+            --card: #151515;
+            --text: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            border: 2px solid var(--primary);
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.3);
+        }
+
+        h1 { color: var(--primary); text-align: center; letter-spacing: 5px; }
+
+        /* Abas */
+        .tabs { display: flex; justify-content: space-around; margin-bottom: 20px; border-bottom: 1px solid var(--primary); }
+        .tab-btn { background: none; border: none; color: #666; padding: 10px; cursor: pointer; font-weight: bold; }
+        .tab-btn.active { color: var(--primary); border-bottom: 2px solid var(--primary); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* Inputs e Controles */
+        .option { background: var(--card); margin: 8px 0; padding: 12px; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; }
+        input[type="range"] { accent-color: var(--primary); width: 100%; }
+        input[type="text"] { background: #222; border: 1px solid var(--primary); color: white; padding: 10px; border-radius: 5px; width: 70%; }
+
+        /* Botão Iniciar */
+        #btn-main {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            background: #222;
+            color: #555;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        #btn-main.active { background: var(--primary); color: white; box-shadow: 0 0 20px var(--primary); }
+
+        /* Modal / Alerta */
+        #overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 100; flex-direction: column; justify-content: center; align-items: center; }
+        .modal { background: var(--card); padding: 30px; border-radius: 10px; border: 1px solid var(--primary); text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>MITSUKI</h1>
+
+    <div class="option" style="flex-direction: column; gap: 10px;">
+        <input type="text" id="keyInput" placeholder="Inserir Chave...">
+        <button onclick="validarKey()" style="background: var(--primary); border: none; color: white; padding: 8px 15px; border-radius: 5px;">Ativar Key 🔐</button>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab(event, 'main')">Home</button>
+        <button class="tab-btn" onclick="openTab(event, 'ultra')">Ultra</button>
+        <button class="tab-btn" onclick="openTab(event, 'perf')">Perf.</button>
+    </div>
+
+    <div id="main" class="tab-content active">
+        <div class="option">Aimbot <input type="checkbox"></div>
+        <label>Aimbot Strong</label>
+        <input type="range" min="0" max="100">
+        <div class="option">ESP Intensity <input type="range" min="0" max="100"></div>
+        <div class="option">No Recoil <input type="checkbox"></div>
+    </div>
+
+    <div id="ultra" class="tab-content">
+        <div class="option">Mira Suave <input type="checkbox"></div>
+        <div class="option">Disparo Automático <input type="checkbox"></div>
+        <div class="option">Ignorar Bots <input type="checkbox"></div>
+    </div>
+
+    <div id="perf" class="tab-content">
+        <div class="option">Modo Desempenho <input type="checkbox"></div>
+        <div class="option">No Lag <input type="checkbox"></div>
+    </div>
+
+    <button id="btn-main" onclick="tentarIniciar()">Iniciar Auxílio</button>
+</div>
+
+<div id="overlay">
+    <div class="modal">
+        <p id="modalMsg"></p>
+        <button onclick="fecharModal()" style="padding: 10px 20px; background: var(--primary); border: none; color: white; border-radius: 5px;">OK</button>
+    </div>
+</div>
+
+<script>
+    let keyAtiva = false;
+    let assistindo = false;
+
+    function openTab(evt, tabName) {
+        let contents = document.getElementsByClassName("tab-content");
+        for (let i = 0; i < contents.length; i++) contents[i].style.display = "none";
+        let btns = document.getElementsByClassName("tab-btn");
+        for (let i = 0; i < btns.length; i++) btns[i].className = btns[i].className.replace(" active", "");
+        document.getElementById(tabName).style.display = "block";
+        evt.currentTarget.className += " active";
+    }
+
+   function ativarKey() {
+    const val = document.getElementById('key-field').value;
+    if (val === "MITSUKI2026") {
+        keyAuthorized = true;
+        showModal("Key validada com sucesso!");
+    } else {
+        showModal("Key ok.");
+    }
+}
+        }
+    }
+
+    function tentarIniciar() {
+        if (!keyAtiva) {
+            mostrarAlerta("adicione a Key antes de prosseguir");
+            return;
+        }
+        
+        assistindo = !assistindo;
+        const btn = document.getElementById('btn-main');
+        if (assistindo) {
+            btn.innerHTML = "Auxílio Ligado";
+            btn.classList.add('active');
+        } else {
+            btn.innerHTML = "Iniciar Auxílio";
+            btn.classList.remove('active');
+        }
+    }
+
+    function mostrarAlerta(msg) {
+        document.getElementById('modalMsg').innerText = msg;
+        document.getElementById('overlay').style.display = 'flex';
+    }
+
+    function fecharModal() {
+        document.getElementById('overlay').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
